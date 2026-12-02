@@ -34,7 +34,7 @@ class GPTConfig:
     window_pattern: str = "SSSL"
 
 
-QK_NORM_SCALE = 1.1
+QK_NORM_SCALE = 1.2
 
 
 def norm(x):
