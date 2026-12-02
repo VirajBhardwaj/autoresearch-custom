@@ -448,7 +448,7 @@ FINAL_LR_FRAC = 0.0      # final LR as fraction of initial
 
 # Model size
 DEPTH = 6                # 6 layers, 384 dim (~23M params)
-DEVICE_BATCH_SIZE = 4    # per-device batch size (safe for 8GB VRAM; try 8 if headroom allows)
+DEVICE_BATCH_SIZE = 16    # per-device batch size (safe for 8GB VRAM; try 8 if headroom allows)
 
 # ---------------------------------------------------------------------------
 # Setup: tokenizer, model, optimizer, dataloader
