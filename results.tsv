@@ -1,0 +1,48 @@
+commit	val_bpb	memory_gb	status	description
+8aa4b00	1.277844	1.16	keep	baseline (depth=6, d_model=384, device_bs=4)
+83f6164	1.173442	3.52	keep	depth=6, d_model=384, device_bs=16
+83db149	1.200779	5.87	discard	depth=8, d_model=512, device_bs=16
+b62a038	1.169481	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03
+a70ad60	1.165500	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.1
+c6b54fb	1.164997	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05
+8a29cce	1.167170	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.0
+6070b2b	1.166572	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.025, weight_decay=0.05
+e7222cd	1.165068	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.035, weight_decay=0.05
+b98dd98	1.165332	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, embedding_lr=0.5
+9d4e8f4	1.166322	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, warmdown_ratio=0.4
+c6b54fb	1.165263	3.52	keep	repeat verification of retained best configuration
+e43648c	1.166233	3.23	discard	depth=6, d_model=384, device_bs=16, n_kv_head=3
+1e6b073	1.171516	3.14	discard	depth=6, d_model=384, device_bs=16, n_kv_head=2
+4cfb78a	1.199730	5.09	discard	depth=6, d_model=576, device_bs=16, n_kv_head=9
+490bfc2	1.167530	3.52	discard	depth=6, d_model=384, device_bs=16, SwiGLU hidden_dim=8/3*d_model
+c95914a	1.166644	3.52	discard	depth=6, d_model=384, device_bs=16, logit_softcap=20
+1ea1010	1.199425	3.52	discard	depth=6, d_model=384, device_bs=16, causal local windows on S layers
+6e31d35	1.161338	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, qk_norm_scale=1.1
+832dec3	1.159524	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, qk_norm_scale=1.2
+b4208be	1.159014	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, qk_norm_scale=1.3
+947c36b	1.160686	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, qk_norm_scale=1.5
+9ac0ccc	1.159615	3.52	discard	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, qk_norm_scale=1.4
+48d9fb5	1.161471	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, warmup_ratio=0.02
+37bc3f9	1.157746	3.52	keep	depth=6, d_model=384, device_bs=16, matrix_lr=0.03, weight_decay=0.05, qk_norm_scale=1.3, final_lr_frac=0.05
+b8b4a7e	1.158525	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.1
+ce5c930	1.158113	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.075
+9efc2f2	1.159459	3.23	discard	depth=6, d_model=384, device_bs=16, n_kv_head=3, qk_norm_scale=1.3, final_lr_frac=0.05
+79b95af	1.177171	3.99	discard	depth=6, d_model=512, device_bs=16, n_kv_head=2, qk_norm_scale=1.3, final_lr_frac=0.05
+f995a43	0.000000	0.0	crash	tied embeddings initial run failed optimizer parameter-count assertion
+58a57ab	3.053478	3.49	discard	tied input/output embeddings; completed after re-establishing alias post-cast
+ec3ea52	1.158343	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, scalar_lr=0.3
+9c0790a	1.159660	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, adam_beta1=0.9
+53ff050	1.158864	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, adam_beta1=0.7
+6f20888	1.176124	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.25, final_lr_frac=0.05
+4bbae48	1.174820	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.35, final_lr_frac=0.05
+9302cc7	1.173404	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.025
+ced6f62	1.178723	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, logit_softcap=30
+37bc3f9	1.174611	3.52	discard	repeat control of retained best; 1,476 steps under lower observed throughput
+1d6b8f1	1.174861	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, adam_beta2=0.98
+1893c24	1.179196	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, adam_beta2=0.9
+9844d72	1.175608	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05, scalar_lr=0.7
+3684f35	1.177249	3.14	discard	depth=6, d_model=384, device_bs=16, n_kv_head=2, qk_norm_scale=1.3, final_lr_frac=0.05
+2dda6a5	1.184538	1.86	discard	depth=4, d_model=256, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05
+b74c18e	1.175780	2.62	discard	depth=5, d_model=320, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05
+541d960	1.191652	4.63	discard	depth=7, d_model=448, device_bs=16, qk_norm_scale=1.3, final_lr_frac=0.05
+f5aa23f	1.176384	3.52	discard	depth=6, d_model=384, device_bs=16, qk_norm_scale=1.2, final_lr_frac=0.05

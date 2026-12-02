@@ -4,4 +4,3 @@ __pycache__/
 *.pt
 *.bin
 run.log
-results.tsv
