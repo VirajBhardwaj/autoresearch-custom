@@ -34,6 +34,9 @@ class GPTConfig:
     window_pattern: str = "SSSL"
 
 
+QK_NORM_SCALE = 1.1
+
+
 def norm(x):
     return F.rms_norm(x, (x.size(-1),))
 
@@ -82,7 +85,7 @@ class CausalSelfAttention(nn.Module):
 
         cos, sin = cos_sin
         q, k = apply_rotary_emb(q, cos, sin), apply_rotary_emb(k, cos, sin)
-        q, k = norm(q), norm(k)
+        q, k = norm(q) * QK_NORM_SCALE, norm(k) * QK_NORM_SCALE
 
         # Native PyTorch SDPA (uses FlashAttention kernel under the hood)
         q, k, v = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
